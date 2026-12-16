@@ -12,7 +12,7 @@ sandalwood and incense.
 ## Run
 
 ```sh
-MAKEFUN_OUTPUT_DIR=./output node main.mjs
+MAKEFUN_OUTPUT_DIR=./output node main.ts
 cat output/entry.txt
 ```
 

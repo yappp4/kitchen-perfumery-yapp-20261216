@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Kitchen Perfumery entry: writes one short DIY perfume recipe to entry.txt.
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
+void here;
 
 const lines = [
   "Blue Kitchen 30.0g inspired-by spray (not the original):",
@@ -30,7 +31,7 @@ const outDir = process.env.MAKEFUN_OUTPUT_DIR
   ? resolve(process.env.MAKEFUN_OUTPUT_DIR)
   : "/output";
 mkdirSync(outDir, { recursive: true });
-const outFile = join(outDir, "entry.txt");
+const outFile = resolve(outDir, "entry.txt");
 writeFileSync(outFile, text, "utf8");
 chmodSync(outFile, 0o644);
 console.log(`wrote ${text.length} chars to entry.txt`);
